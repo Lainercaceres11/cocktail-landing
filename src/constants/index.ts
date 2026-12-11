@@ -13,7 +13,7 @@ const navLinks: NavLinksType[] = [
     title: "About Us",
   },
   {
-    id: "work",
+    id: "art",
     title: "The Art",
   },
   {
