@@ -1,35 +1,114 @@
-# React + TypeScript + Vite
+# Cocktail Landing Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A premium cocktail landing page built with React, TypeScript, Vite, GSAP, and Tailwind CSS. The experience combines editorial-style layouts, responsive design, interactive cocktail navigation, and scroll-driven animations.
 
-Currently, two official plugins are available:
+![Cocktail landing page preview](./public/readme/thumbnail.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Animated hero section with split-text transitions and parallax foliage
+- Scroll-synchronized product video
+- Responsive navigation and mobile-friendly layouts
+- Cocktail and mocktail menus with pricing
+- Interactive carousel for featured drinks
+- Scroll-triggered section animations
+- About, artistry, menu, and contact sections
+- Optimized static assets for images, fonts, and video
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Tech Stack
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+- [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/)
+- [GSAP](https://gsap.com/) and `@gsap/react`
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [React Responsive](https://www.npmjs.com/package/react-responsive)
+- [Oxlint](https://oxc.rs/docs/guide/usage/linter/)
 
-## Expanding the Oxlint configuration
+## Getting Started
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+### Prerequisites
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- Node.js 20.19 or later
+- npm
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone <repository-url>
+   cd gsap-master
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open the local URL shown by Vite in your browser.
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Type-check the project and create a production build |
+| `npm run lint` | Run Oxlint |
+| `npm run preview` | Preview the production build locally |
+
+## Project Structure
+
+```text
+.
+├── public
+│   ├── fonts
+│   ├── images
+│   ├── readme
+│   └── videos
+├── src
+│   ├── components
+│   │   └── gsap-examples
+│   ├── constants
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Animation Architecture
+
+GSAP plugins are registered in `src/App.tsx` and used throughout the page:
+
+- `ScrollTrigger` powers scroll-linked animations and video playback.
+- `SplitText` creates character and line-based text reveals.
+- `useGSAP` keeps animation lifecycle and cleanup aligned with React components.
+- `react-responsive` adjusts animation behavior for mobile and desktop layouts.
+
+## Production Build
+
+Create an optimized build with:
+
+```bash
+npm run build
+```
+
+The output is generated in the `dist` directory and can be deployed to any static hosting provider.
+
+## Customization
+
+- Update menu items and page content in `src/constants/index.ts`.
+- Modify page sections in `src/components/`.
+- Adjust global styles and responsive rules in `src/index.css`.
+- Replace media files in `public/images/` and `public/videos/`.
